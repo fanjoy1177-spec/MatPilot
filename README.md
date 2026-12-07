@@ -1,49 +1,74 @@
 # 材策 MatPilot
 
-## 安装与第一次使用
+在 DeepSeek Harness 中用中文准备材料任务、检查候选晶体，并导出 CIF 结构文件和报告。第一次使用，建议先用固定的 NaCl 样本跑通流程，无需显卡。
 
-MatPilot 通过 **DeepSeek Harness 的插件页安装，在对话中使用**。按下面的顺序完成插件安装、环境连接和第一个材料任务。
+**[① 下载材策插件（TGZ）](https://raw.githubusercontent.com/fanjoy1177-spec/MatPilot/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/dsh-matpilot-0.2.0-dev.12.tgz)　　[② 打开接入指南](docs/teacher.md)　　[下载打印版 PDF](https://github.com/fanjoy1177-spec/MatPilot/raw/refs/heads/main/docs/MatPilot-guide.pdf)**
 
-### 1. 下载并启用插件
+还没有桌面端？先安装 [DeepSeek Harness](https://deepseek.com/download/) 并配置模型账户，确认普通对话可用。插件声明支持 `>=0.2.1-rc.2 <0.3.0`。仓库记录的桌面联调版本为 0.2.1-rc.2，官网下载的新版本仍需按下方步骤核验。对话费用取决于账户。
 
-- **[直接下载 MatPilot 安装包（ZIP）](https://raw.githubusercontent.com/fanjoy1177-spec/MatPilot/main/releases/harness/0.2.0-dev.12/MatPilot-setup-0.2.0-dev.12.zip)** · [SHA256 校验清单](releases/harness/0.2.0-dev.12/SHA256SUMS.txt)
-- 先安装并配置 [DeepSeek Harness](https://deepseek.com/download/)。当前插件声明兼容 `>=0.2.1-rc.2 <0.3.0`。
-- 下载 ZIP 后按校验清单核对并解压。在 Harness 的 **“插件 → 添加插件”** 中填写解压得到的 `dsh-matpilot-0.2.0-dev.12.tgz` 的绝对路径，安装并启用 **“材策 MatPilot”**。
+## 第一步　安装并启用
 
-当前安装包配套 **Harness 插件 dev12 + Python 核心 dev14**，无需预装 Python 或 MatterGen。真实生成使用 Linux x86_64 或 Windows WSL2，需要可用的 NVIDIA GPU、驱动和联网环境；新建受管环境的磁盘检查下限为 12 GiB。完整条件见[环境部署指南](docs/deployment.md)。账户与 API 配置由 Harness 管理。
+1. 下载上方插件，保留 `dsh-matpilot-0.2.0-dev.12.tgz` 原文件，**无需解压**。可在[备用下载目录](https://github.com/fanjoy1177-spec/MatPilot/tree/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/)获取同一文件并[核对校验值](https://github.com/fanjoy1177-spec/MatPilot/blob/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/SHA256SUMS.txt)。
+2. 打开 Harness 的 **插件 → 添加插件**，粘贴文件的完整路径，去掉两端引号，安装并启用。
+3. 在「已安装插件」找到下方卡片。看到卡片说明插件已安装，接下来还要连接计算环境。
 
-### 2. 在对话中安装并连接材料计算环境
+![已安装插件中的材策卡片，右侧为启用开关](docs/images/native-plugin-card.png)
 
-打开 **“已安装插件 → 材策 MatPilot”**，点击“复制环境检查指令”，在对话中发送：
+## 第二步　按电脑条件选择接入方式
 
-> 检查材策运行 MatterGen 的环境，并准备安装计划。保留现有环境，先不生成材料。
+| 你的情况 | 接下来怎么做 |
+|---|---|
+| Windows 已有 WSL2，或使用 Linux x86_64 | 继续下方演示，联网并预留至少 2 GiB，无需预装 Python |
+| Windows 没有 WSL2 | 按[手动接入指南](docs/teacher.md#manual)使用原生 Python，然后从下方「检查连接」继续 |
+| 已有材策环境 | [填写已有环境的两个路径](docs/desktop_setup.md#已有环境手动连接) |
+| 要用 GPU 生成新结构 | [配置 MatterGen 并验证一个候选](docs/teacher.md#mattergen)，需 NVIDIA GPU，新环境至少预留 12 GiB |
 
-检查计划中的安装目录、下载内容与环境条件后，按顺序发送：
+当前自动安装支持 Linux x86_64 和 Windows WSL2。macOS 暂无托管安装路径。
 
-1. **安装：**“按刚才的计划安装材策环境。”
-2. **查询进度：**“材策安装到哪一步了？”如安装中断或失败，可发送“查看材策安装失败原因，恢复这个安装任务。”
-3. **验证真实生成：**安装检查通过后，发送“用一个候选验证刚装好的 MatterGen，允许这一次 GPU 计算。”
-4. **连接：**单候选验证通过后，发送“连接这个环境并启用真实计算。”
+### 自动接入演示环境
 
-已有材料计算环境，可按[桌面接入说明](docs/desktop_setup.md#已有环境手动连接)填写 Python 和配置文件路径。只体验固定样本时可按[固定样本体验](docs/desktop_setup.md#检查连接与固定样本体验)选择 `demo`。
+保持插件设置中的托管环境优先选项开启。将下面的文字逐条复制到 Harness 对话中。先检查电脑条件。
 
-### 3. 提交第一个任务并取得结果
+```text
+请调用材策的环境检查和安装规划工具，两次都明确指定 mode=demo。列出阻塞项、安装位置和下载内容。只做计划，不安装，不生成材料。
+```
 
-新建会话，先检查连接：
+确认计划为 `demo`、目录合适且没有阻塞项，再发送下一条。若安装中断，可询问「查看上次安装进度和失败原因，恢复原任务」。
 
-> 查询 MatPilot 能力，告诉我核心版本、当前后端、可用条件与真实计算状态，先不要执行任务。
+```text
+我确认这个 demo 计划，请安装并返回任务编号。查询进度，等安装完成且 MCP 验证通过后，激活这个环境，保持真实计算关闭。
+```
 
-然后准备任务：
+## 第三步　检查连接
 
-> 使用 MatterGen 探索 Fe-Ni-O 体系，生成 4 个候选结构，不固定元素配比。请先检查模型支持条件，展示生成方案和采样数量，等我确认后再开始。
+新建对话，发送下面的指令。
 
-核对方案后执行：
+```text
+实际调用 get_capabilities，显示核心版本、后端和真实计算开关。若调用失败，请原样说明，先不要提交任务。
+```
 
-> 我已确认上述方案，请按这个方案执行。完成后检查候选的元素组成、结构与重复情况，说明推荐和排除理由，并给出 CIF 文件位置与可追溯报告。
+演示接入成功时，应看到核心版本 **0.2.0.dev14**、后端 **demo**、真实计算开关 **false**。插件 dev12 与核心 dev14 是配套版本。若结果不符，先看[手动连接与排错](docs/teacher.md#manual)。
 
-运行过程中可发送“查询这个任务的进度”。任务完成后，按返回路径查看候选 CIF、检查记录和报告；文件位置以实际运行环境为准。这里的“4 个”是采样数量，是否符合研究要求由生成后的结构检查判定。
+## 第四步　拿到第一份报告
 
-安装与恢复的完整步骤见[环境部署指南](docs/deployment.md)，候选已有时的推荐用法见[候选推荐说明](docs/candidate_recommendation.md)。
+```text
+只用 demo。以 Na-Cl 为元素体系，准备 2 个固定样本，每批 1 个。请展示方案编号、后端和数量，等我确认。
+```
+
+核对方案编号、后端和数量，再确认执行。
+
+```text
+确认执行刚才的 demo 方案。请返回任务编号，查询至结束，检查组成和重复结构，生成报告并列出 CIF、报告和证据文件的实际路径。
+```
+
+打开返回的报告，核对任务编号、样本来源和去重结果。本版命令行固定样本实测得到 **2 个 CIF，去重后 1 个独立结构**。演示使用固定样本，真实材料性质仍需独立验证。
+
+---
+
+[部署与恢复](docs/deployment.md) · [候选推荐](docs/candidate_recommendation.md) · [验证结果](docs/validation_summary_20261101.md) · [公开复现](benchmarks/ranking100/) · [历史版本](docs/history.md)
+
+<details>
+<summary><strong>研究与开发资料　｜　项目介绍、12 个工具、源码安装、测试及许可证</strong></summary>
 
 ## 项目介绍
 
@@ -141,3 +166,6 @@ node --test benchmarks/deployment/*.test.mjs
 旧版安装包、过程验收记录、调研草稿和生成报告通过[历史资料入口](docs/history.md)访问。新生成的报告与日志由 `.gitignore` 排除，避免再次混入源码目录。
 
 代码采用 MIT 许可证，第三方组件和权重遵守各自授权，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。MatPilot 是独立项目，与其他同名研究系统无隶属关系；[AtomisticSkills](https://github.com/learningmatter-mit/AtomisticSkills) 是同类工作与部分桥接设计的复用来源。
+
+</details>
+
