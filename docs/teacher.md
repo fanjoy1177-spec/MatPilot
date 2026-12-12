@@ -2,7 +2,7 @@
 
 **Windows 10 / 11 x64 首次体验，请从[项目首页](../README.md#quickstart)复制整段提示词。** 首次安装需要联网。客户端可能逐次请求文件、命令和插件安装权限，安装期间请保持对话打开。对话费用取决于账户，请勿在对话中发送密钥。
 
-[检查连接](#verify) · [环境准备好后如何安装](#local-bundle) · [失败恢复](#retry) · [原版插件](#original) · [手动连接 Python](#manual) · [真实计算](#mattergen) · [手动安装图解](MatPilot-guide.pdf)
+[插件开关截图](#enable-plugin) · [检查连接](#verify) · [环境准备好后如何安装](#local-bundle) · [失败恢复](#retry) · [原版插件](#original) · [手动连接 Python](#manual) · [真实计算](#mattergen) · [手动安装图解](MatPilot-guide.pdf)
 
 ## Windows 对话接入
 
@@ -15,8 +15,32 @@
 | 获取启动包 | 从 jsDelivr 获取，失败后可改用 GitHub API。校验通过后才解压。 |
 | 准备本机演示 | 安装独立的 Python 3.12.10 和 67 个固定版本依赖，首次下载可能需要几分钟或更久。验证 Python 核心及 12 个工具。 |
 | 生成本机插件 | 输出 `demo_ready_for_harness_install` 和 `bundle_path`，本机连接路径已填好。 |
-| 加入 Harness | 由客户端的 `plugin_manager` 安装并启用本机 TGZ。按返回提示决定是否需要重启。 |
-| 核对连接 | 在 Harness 对话里实际调用 `get_capabilities`，核对以下三项。 |
+| 加入 Harness | 客户端安装本机 TGZ 后，对照下图检查插件开关。 |
+| 核对连接 | 在 Harness 对话里实际调用 `get_capabilities`，核对[三项返回值](#verify)。 |
+
+<a name="enable-plugin"></a>
+
+### 在哪里打开插件
+
+点击 DeepSeek Harness 侧边栏的 **插件**，在 **已安装插件** 下找到带绿色图标的 **材策 MatPilot**。开关在这一行最右侧。
+
+![材策 MatPilot 已启用，右端开关中的白色圆点位于右侧](images/native-plugin-card.png)
+
+- **圆点在右侧**，如上图，插件已启用。直接[检查连接](#verify)，无需再点。
+- **圆点在左侧**，点击一次开关，等圆点移到右侧。若提示重启，重启客户端后再检查连接。
+- **没有材策卡片**，若已得到 `bundle_path`，请[添加本机插件包](#local-bundle)。若尚未得到路径，请先[检查安装进度](#retry)。
+
+<a name="plugin-detail"></a>
+
+#### 已经进入材策详情页？
+
+看右上角 **「卸载」右边的开关**。它和列表中的开关控制同一个插件，在任一处启用一次即可。
+
+![DeepSeek Harness 左侧选中插件，材策详情页右上角的开关已打开](images/harness-plugin-switch.png)
+
+图中插件为 dev14，当前安装包为 dev12。两者的开关位置相同，看到 dev12 无需升级。
+
+如果图片未显示，可打开备用图查看[插件列表](https://cdn.jsdelivr.net/gh/fanjoy1177-spec/MatPilot@6a156ed7d294acfa0adc5514094654e105533d29/docs/images/native-plugin-card.png)或[插件详情页](https://cdn.jsdelivr.net/gh/fanjoy1177-spec/MatPilot@71eed03620cff129b3b3a4533400beae6a257900/docs/images/harness-plugin-switch.png)。
 
 <a name="verify"></a>
 
@@ -40,9 +64,7 @@
 
 1. 让客户端显示本次成功输出的 `bundle_path`。默认路径在 `%LOCALAPPDATA%\MatPilot\demo-14-12-v1` 内，文件名为 `dsh-matpilot-0.2.0-dev.12-local.tgz`。请保留此目录。
 2. 在 Harness 打开「插件 → 添加插件」，粘贴这个文件的完整路径，安装并启用。无需再下载或解压 TGZ。
-3. 在「已安装插件」中找到下方卡片。按宿主提示重启或新建会话，再[核对连接](#verify)。
-
-![已安装插件中的材策卡片](images/native-plugin-card.png)
+3. 对照[插件开关截图](#enable-plugin)确认材策已启用。按客户端提示重启或新建会话，再[核对连接](#verify)。
 
 若已装过其他版本，先核对现有版本及配置。请勿自动卸载、替换已有连接或重复注册工具。需要使用刚准备的演示环境时，在插件详情取消托管环境优先选项，按本次输出的 `python` 和 `config` 填写两个路径并保存。具体字段见[已有环境手动连接](desktop_setup.md#已有环境手动连接)。
 
@@ -90,7 +112,7 @@
 D:\MatPilot\dsh-matpilot-0.2.0-dev.12.tgz
 ```
 
-在「已安装插件」找到材策卡片，打开右侧开关。此时可以检查环境，还需要连接 Python 核心才能处理材料任务。
+对照[插件开关截图](#enable-plugin)，确认「已安装插件」里的材策已启用。此时可以检查环境，还需要连接 Python 核心才能处理材料任务。
 
 > 有 WSL2 或 Linux 的用户继续第 2 节。已有 Python 环境可[手动连接](#manual)。
 

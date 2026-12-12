@@ -10,7 +10,7 @@
 
 1. 安装 [DeepSeek Harness 桌面端](https://www.deepseek.com/harness/)，配置自己的模型账户，确认能正常对话。密钥只填在客户端设置里。
 2. 新建会话，选择「创造模式」（Creator），打开可写的工作目录。点击下方代码框右上角的复制按钮，粘贴到对话框并发送。
-3. 根据客户端提示确认下载、执行和安装权限。等待安装结束，若客户端要求重启，重启后按下方说明检查连接。
+3. 按客户端提示授权。安装完成后，对照[插件开关截图](#enable-plugin)确认已启用，再[检查连接](#check)。
 
 ```text
 请在 Windows x64 上安装材策 MatPilot，只准备固定样本 demo，不启用真实计算。
@@ -29,6 +29,18 @@ https://api.github.com/repos/fanjoy1177-spec/MatPilot/git/blobs/6a2406605f4838fd
 最后实际调用材策 get_capabilities，报告核心版本、backend 和 real_compute_enabled。
 若需重启，请告诉我重启后的验证方法。失败时报告卡在哪一步，不绕过检查或手改配置。
 ```
+
+<a name="enable-plugin"></a>
+
+### 打开「材策 MatPilot」插件
+
+在 DeepSeek Harness 侧边栏点击 **插件**，在 **已安装插件** 中找到 **材策 MatPilot**。看这一行最右侧的开关。
+
+![已安装插件中的材策 MatPilot，最右侧开关的圆点在右边，表示已启用](docs/images/native-plugin-card.png)
+
+**圆点在右侧**表示已启用，和上图一样就不用再点。圆点在左侧时，点击开关一次。若客户端提示重启，重启后再检查连接。
+
+[查看插件详情页](docs/teacher.md#plugin-detail) · [找不到材策卡片](docs/teacher.md#local-bundle) · [图片加载失败时查看备用图](https://cdn.jsdelivr.net/gh/fanjoy1177-spec/MatPilot@6a156ed7d294acfa0adc5514094654e105533d29/docs/images/native-plugin-card.png)
 
 <a name="check"></a>
 

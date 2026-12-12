@@ -4,7 +4,17 @@
 
 ## Windows 首次体验
 
-在 [DeepSeek Harness 桌面端](https://www.deepseek.com/harness/)打开创造模式，发送[首页的完整提示词](../README.md#quickstart)。客户端会请求授权，准备本机独立演示环境，并尝试安装已填好连接路径的插件。请在当前对话中[核对实际连接](teacher.md#verify)。若只完成了环境准备，可直接[使用本机插件包](teacher.md#local-bundle)，无需下载原版包。
+在 [DeepSeek Harness 桌面端](https://www.deepseek.com/harness/)打开创造模式，发送[首页的完整提示词](../README.md#quickstart)。客户端会请求授权，准备本机独立演示环境，并尝试安装已填好连接路径的插件。
+
+### 确认插件已启用
+
+打开 **插件 → 已安装插件**，找到 **材策 MatPilot**，查看这一行最右侧的开关。
+
+![材策 MatPilot 已启用，开关的圆点在右侧](images/native-plugin-card.png)
+
+圆点在右侧表示已启用。若在左侧，点击一次开关。进入[材策详情页](teacher.md#plugin-detail)后也能在右上角找到同一个开关。
+
+若客户端提示重启，请重启后再[核对实际连接](teacher.md#verify)。若只完成了环境准备，可直接[使用本机插件包](teacher.md#local-bundle)，无需下载原版包。
 
 ## 手动安装原版插件与托管部署
 
