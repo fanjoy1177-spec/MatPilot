@@ -1,10 +1,14 @@
 # DeepSeek Harness 桌面接入
 
-当前连接包为 **Harness 0.2.0-dev.12**，配套 **Python core 0.2.0.dev14**。两者独立编号；连接成功后应查询实际核心版本，不能只看插件卡片版本。插件声明支持 Harness `>=0.2.1-rc.2 <0.3.0`；首次安装与系统要求见[环境部署指南](deployment.md)。
+当前连接包为 **Harness 0.2.0-dev.12**，配套 **Python core 0.2.0.dev14**。两者独立编号。连接成功后应查询实际核心版本，不能只看插件卡片版本。插件声明支持 Harness `>=0.2.1-rc.2 <0.3.0`。托管部署与系统要求见[环境部署指南](deployment.md)。
 
-## 首次使用
+## Windows 首次体验
 
-1. 下载 [Harness dev12 部署包](../releases/harness/0.2.0-dev.12/)，按同目录 `SHA256SUMS.txt` 校验并解压。
+在 [DeepSeek Harness 桌面端](https://www.deepseek.com/harness/)打开创造模式，发送[首页的完整提示词](../README.md#quickstart)。客户端会请求授权，准备本机独立演示环境，并尝试安装已填好连接路径的插件。请在当前对话中[核对实际连接](teacher.md#verify)。若只完成了环境准备，可直接[使用本机插件包](teacher.md#local-bundle)，无需下载原版包。
+
+## 手动安装原版插件与托管部署
+
+1. 从 [Harness dev12 发行目录](../releases/harness/0.2.0-dev.12/)获取 TGZ，按同目录 `SHA256SUMS.txt` 校验。保留 TGZ 原文件，无需解压。
 2. 在 Harness 的“插件 → 添加插件”中填写 `dsh-matpilot-0.2.0-dev.12.tgz` 的绝对路径，安装并启用“材策 MatPilot”。
 3. 打开插件详情，复制环境检查指令并发送：“检查材策运行 MatterGen 的环境，并准备安装计划。保留现有环境，先不生成材料。”
 4. 检查计划后授权安装；按[部署指南](deployment.md)查询进度、恢复失败并完成分层验证。真实单候选验证、启用真实计算和正式任务提交分别需要对应授权。

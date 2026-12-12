@@ -1,71 +1,72 @@
 # 材策 MatPilot
 
-在 DeepSeek Harness 中用中文准备材料任务、检查候选晶体，并导出 CIF 结构文件和报告。第一次使用，建议先用固定的 NaCl 样本跑通流程，无需显卡。
+用 DeepSeek Harness 检查材料任务、核验候选晶体，导出 CIF 文件和报告。
 
-**[① 下载材策插件（TGZ）](https://raw.githubusercontent.com/fanjoy1177-spec/MatPilot/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/dsh-matpilot-0.2.0-dev.12.tgz)　　[② 打开接入指南](docs/teacher.md)　　[下载打印版 PDF](https://github.com/fanjoy1177-spec/MatPilot/raw/refs/heads/main/docs/MatPilot-guide.pdf)**
+<a name="quickstart"></a>
 
-还没有桌面端？先安装 [DeepSeek Harness](https://deepseek.com/download/) 并配置模型账户，确认普通对话可用。插件声明支持 `>=0.2.1-rc.2 <0.3.0`。仓库记录的桌面联调版本为 0.2.1-rc.2，官网下载的新版本仍需按下方步骤核验。对话费用取决于账户。
+## 一段提示词接入 DeepSeek Harness
 
-## 第一步　安装并启用
+**不用手动下载插件，无需预装 Python 或 WSL2，也不需要显卡。** 适用于 Windows 10 / 11 x64 首次体验，需联网。已有材策环境请先[检查连接](#check)。
 
-1. 下载上方插件，保留 `dsh-matpilot-0.2.0-dev.12.tgz` 原文件，**无需解压**。可在[备用下载目录](https://github.com/fanjoy1177-spec/MatPilot/tree/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/)获取同一文件并[核对校验值](https://github.com/fanjoy1177-spec/MatPilot/blob/b1724353a0c6522dd61574756d62dab5f00ce8aa/releases/harness/0.2.0-dev.12/SHA256SUMS.txt)。
-2. 打开 Harness 的 **插件 → 添加插件**，粘贴文件的完整路径，去掉两端引号，安装并启用。
-3. 在「已安装插件」找到下方卡片。看到卡片说明插件已安装，接下来还要连接计算环境。
+1. 安装 [DeepSeek Harness 桌面端](https://www.deepseek.com/harness/)，配置自己的模型账户，确认能正常对话。密钥只填在客户端设置里。
+2. 新建会话，选择「创造模式」（Creator），打开可写的工作目录。点击下方代码框右上角的复制按钮，粘贴到对话框并发送。
+3. 根据客户端提示确认下载、执行和安装权限。等待安装结束，若客户端要求重启，重启后按下方说明检查连接。
 
-![已安装插件中的材策卡片，右侧为启用开关](docs/images/native-plugin-card.png)
+```text
+请在 Windows x64 上安装材策 MatPilot，只准备固定样本 demo，不启用真实计算。
+先用 plugin_manager 执行 list_bundles。若已有 dsh-matpilot，只检查连接，不覆盖。
+按客户端要求申请授权。若无终端请停止。若只有终端，完成环境准备后给我本机插件路径。
+在新的工作子目录下载 ZIP，文件保存在本地，不在对话中输出文件内容。首选
+https://cdn.jsdelivr.net/gh/fanjoy1177-spec/MatPilot@483dc143ff522c81722f896868fb94db576761c1/releases/harness/MatPilot-Windows-demo.zip
+下载失败改用下方接口，将 JSON 中的 content 按 Base64 解码保存为 ZIP
+https://api.github.com/repos/fanjoy1177-spec/MatPilot/git/blobs/6a2406605f4838fd9d0b556b900270287d92a80f
+解压前核对 ZIP 的 SHA256，不一致就停止
+52e403cd53a3f0acbfac222b66fc917d4b3222c99ee7589bc8affd0b8448f470
+解压到新目录，运行其中的 setup.cmd，在当前用户的 LocalAppData 准备环境。
+安装可能耗时数分钟，请持续查看进度，不要重复启动。
+仅当退出码为 0 且输出 demo_ready_for_harness_install 时，
+才用 plugin_manager 执行 install_bundle，target 填 bundle_path 的完整路径，enabled=true。
+最后实际调用材策 get_capabilities，报告核心版本、backend 和 real_compute_enabled。
+若需重启，请告诉我重启后的验证方法。失败时报告卡在哪一步，不绕过检查或手改配置。
+```
 
-## 第二步　按电脑条件选择接入方式
+<a name="check"></a>
 
-| 你的情况 | 接下来怎么做 |
+### 如何确认已接通
+
+看到 **核心 0.2.0.dev14、后端 demo、真实计算关闭（`false`）**，才说明当前对话已连到演示环境。若刚重启或会话里还没出现工具，新建对话发送下面一句。
+
+```text
+请实际调用材策 get_capabilities，告诉我核心版本、backend 和模型可用性中的 real_compute_enabled。若工具不可用，请明确告知。
+```
+
+<a name="first-report"></a>
+
+### 拿到第一份报告
+
+```text
+仅在 backend=demo 且真实计算关闭时，准备 Na-Cl 体系的 2 个固定样本，展示任务方案和采样数量，等我确认。
+```
+
+确认数量、后端无误，再发送下一句。
+
+```text
+确认执行刚才的演示方案。请跟踪至结束，检查组成和重复结构，生成报告，列出 CIF 和报告的实际路径。
+```
+
+固定样本演示可得到 2 个 CIF，去重后为 1 个独立结构。[用 MatterGen 生成新候选](docs/teacher.md#mattergen)需要另配模型环境和 GPU，并单独授权。
+
+### 如果某一步卡住
+
+| 看到的情况 | 处理方法 |
 |---|---|
-| Windows 已有 WSL2，或使用 Linux x86_64 | 继续下方演示，联网并预留至少 2 GiB，无需预装 Python |
-| Windows 没有 WSL2 | 按[手动接入指南](docs/teacher.md#manual)使用原生 Python，然后从下方「检查连接」继续 |
-| 已有材策环境 | [填写已有环境的两个路径](docs/desktop_setup.md#已有环境手动连接) |
-| 要用 GPU 生成新结构 | [配置 MatterGen 并验证一个候选](docs/teacher.md#mattergen)，需 NVIDIA GPU，新环境至少预留 12 GiB |
+| 权限提示或没有插件管理工具 | 确认使用的是 Harness 桌面端，切换创造模式并按提示授权。普通网页对话无法安装本地插件。 |
+| 旧下载链接打不开 | 上方提示词使用 jsDelivr 和 GitHub API，避开 GitHub Raw。两者都不通时可让他人转交[同一启动包](releases/harness/MatPilot-Windows-demo.zip)。 |
+| 环境已就绪，但没有材策工具 | 先检查插件是否已启用。若客户端不支持对话安装，按[接入指南](docs/teacher.md#local-bundle)选用本机已经生成的插件包。 |
+| 下载依赖中断、版本不兼容 | 参照[安装与恢复](docs/teacher.md#retry)。保留现有目录和报错，无需重复创建环境。 |
+| 想用真实 GPU 计算或已有环境 | [部署 MatterGen](docs/teacher.md#mattergen) · [连接已有环境](docs/desktop_setup.md#已有环境手动连接) |
 
-当前自动安装支持 Linux x86_64 和 Windows WSL2。macOS 暂无托管安装路径。
-
-### 自动接入演示环境
-
-保持插件设置中的托管环境优先选项开启。将下面的文字逐条复制到 Harness 对话中。先检查电脑条件。
-
-```text
-请调用材策的环境检查和安装规划工具，两次都明确指定 mode=demo。列出阻塞项、安装位置和下载内容。只做计划，不安装，不生成材料。
-```
-
-确认计划为 `demo`、目录合适且没有阻塞项，再发送下一条。若安装中断，可询问「查看上次安装进度和失败原因，恢复原任务」。
-
-```text
-我确认这个 demo 计划，请安装并返回任务编号。查询进度，等安装完成且 MCP 验证通过后，激活这个环境，保持真实计算关闭。
-```
-
-## 第三步　检查连接
-
-新建对话，发送下面的指令。
-
-```text
-实际调用 get_capabilities，显示核心版本、后端和真实计算开关。若调用失败，请原样说明，先不要提交任务。
-```
-
-演示接入成功时，应看到核心版本 **0.2.0.dev14**、后端 **demo**、真实计算开关 **false**。插件 dev12 与核心 dev14 是配套版本。若结果不符，先看[手动连接与排错](docs/teacher.md#manual)。
-
-## 第四步　拿到第一份报告
-
-```text
-只用 demo。以 Na-Cl 为元素体系，准备 2 个固定样本，每批 1 个。请展示方案编号、后端和数量，等我确认。
-```
-
-核对方案编号、后端和数量，再确认执行。
-
-```text
-确认执行刚才的 demo 方案。请返回任务编号，查询至结束，检查组成和重复结构，生成报告并列出 CIF、报告和证据文件的实际路径。
-```
-
-打开返回的报告，核对任务编号、样本来源和去重结果。本版命令行固定样本实测得到 **2 个 CIF，去重后 1 个独立结构**。演示使用固定样本，真实材料性质仍需独立验证。
-
----
-
-[部署与恢复](docs/deployment.md) · [候选推荐](docs/candidate_recommendation.md) · [验证结果](docs/validation_summary_20261101.md) · [公开复现](benchmarks/ranking100/) · [历史版本](docs/history.md)
+[完整接入指南](docs/teacher.md) · [手动安装图解（PDF）](docs/MatPilot-guide.pdf) · [启动包源码与校验](scripts/windows-demo/) · [候选推荐](docs/candidate_recommendation.md) · [公开复现](benchmarks/ranking100/)
 
 <details>
 <summary><strong>研究与开发资料　｜　项目介绍、12 个工具、源码安装、测试及许可证</strong></summary>
@@ -168,4 +169,3 @@ node --test benchmarks/deployment/*.test.mjs
 代码采用 MIT 许可证，第三方组件和权重遵守各自授权，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。MatPilot 是独立项目，与其他同名研究系统无隶属关系；[AtomisticSkills](https://github.com/learningmatter-mit/AtomisticSkills) 是同类工作与部分桥接设计的复用来源。
 
 </details>
-
